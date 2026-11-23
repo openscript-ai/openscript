@@ -210,22 +210,35 @@ database migrations are in this repository's `alembic/`), `[redis]`,
 
 A tool that the rules hold
 waits for a person, and the retry with the approval runs that exact call
-once:
+once. Save this as `quickstart.py`, next to the `tools.yaml` below, and run
+`python quickstart.py`:
 
 ```python
-from openscript_sdk import ActionBlockedError, SecureTool, ToolFirewallPolicy
+import asyncio
 
-async def transfer_funds(to: str, amount: int) -> str: ...
+from openscript_sdk import ActionBlockedError, InMemoryApprovalStore, SecureTool, ToolFirewallPolicy
 
-transfer = SecureTool(transfer_funds, policies=[ToolFirewallPolicy(rules_path="tools.yaml")])
+async def transfer_funds(to: str, amount: int) -> str:
+    return f"sent {amount} to {to}"
 
-call = {"to": "acct-22", "amount": 500}
-try:
-    await transfer.call(call)                       # held: the tool does not run
-except ActionBlockedError as held:
-    approval_id = held.approval_id                  # a person approves it ...
+async def main() -> None:
+    store = InMemoryApprovalStore()
+    transfer = SecureTool(
+        transfer_funds,
+        policies=[ToolFirewallPolicy(rules_path="tools.yaml")],
+        approval_store=store,
+    )
 
-await transfer.call(call, approval_id=approval_id)  # ... and the same call runs, once
+    call = {"to": "acct-22", "amount": 500}
+    try:
+        await transfer.call(call)                   # held: the tool does not run
+    except ActionBlockedError as held:
+        approval_id = held.approval_id
+
+    await store.decide(approval_id, approved=True, decided_by="dana")  # a person approves it ...
+    print(await transfer.call(call, approval_id=approval_id))          # ... and the same call runs, once
+
+asyncio.run(main())
 ```
 
 ```yaml
@@ -237,6 +250,15 @@ rules:
     args:
       amount: {min: 0, max: 1000}
 ```
+
+It prints `sent 500 to acct-22`. Before that, on stderr, it logs one
+`approval_requested` line carrying the `approval_id`: readable in a
+terminal, JSON when stderr is not a terminal or `OPENSCRIPT_LOG_FORMAT=json`
+is set. Here `store.decide` stands in for the person. In a real deployment they decide from another process, through the
+server's `POST /v1/approvals/{id}/decide`, and the tool then needs a
+`RedisApprovalStore` that both processes share: the
+[guide](https://github.com/openscript-ai/openscript/blob/master/docs/guide.md#human-approval)
+shows how.
 
 Also in the package: redaction of secrets and PII, input screening, an audit
 trail and an event server. The [guide](https://github.com/openscript-ai/openscript/blob/master/docs/guide.md) covers each.
