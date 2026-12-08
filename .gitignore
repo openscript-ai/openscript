@@ -31,6 +31,7 @@ ENV/
 env.bak/
 venv.bak/
 .venv/
+.venv-light/
 
 # Testing
 .pytest_cache/

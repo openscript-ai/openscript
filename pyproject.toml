@@ -83,16 +83,21 @@ demo = [
     "rich>=13.0.0",
     "python-dotenv>=1.0.0",
 ]
-dev = [
+# What the test suite itself needs, and nothing of the server stack: with the
+# package's own dependencies it is all `make test-light` installs.
+test = [
     "pytest>=9.0.2",
     "pytest-asyncio>=1.3.0",
     "pytest-benchmark>=5.2.3",
+    "hypothesis>=6.151.9",
+    "build>=1.2", # tests/test_pyodide_compat.py builds the wheel it inspects
+]
+dev = [
+    "openscript-sdk[test]",
     "black>=26.1.0",
     "ruff>=0.15.6",
     "mypy>=1.19.1",
     "types-PyYAML>=6.0",
-    "hypothesis>=6.151.9",
-    "build>=1.2",
 ]
 
 [tool.setuptools.packages.find]
@@ -120,6 +125,9 @@ openscript_sdk = [
 pythonpath = ["."]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+    "needs_redis_client: needs the redis package; skipped by `make test-light`, which does not install it",
+]
 
 [tool.black]
 target-version = ["py311"]

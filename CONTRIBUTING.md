@@ -23,6 +23,8 @@ mypy --strict openscript_sdk/ --exclude openscript_sdk/server/   # type-check â€
 
 All four run in CI (`.github/workflows/ci.yml`) and must pass.
 
+For a quick run without the server stack, `make test-light` builds `.venv-light` with only the package and its `[test]` extra (pydantic, structlog, PyYAML and the pytest tools) and runs the suite there. It leaves out the tests that need FastAPI or the Redis client, and `tests/conftest.py` names each one. It is a check you can run anywhere, not a replacement for the full run.
+
 One test file needs a service. `tests/test_redis_approvals.py` checks the Redis approval store against a real Redis, and skips when it is not told where one is:
 
 ```bash
