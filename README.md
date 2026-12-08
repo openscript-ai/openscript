@@ -121,7 +121,7 @@ are in [the threat model](https://github.com/openscript-ai/openscript/blob/maste
 To rerun the tests and the no-model replay, free and with no API key:
 
 ```bash
-make install && .venv/bin/pytest          # 909 pass, 16 skipped
+make install && .venv/bin/pytest          # 656 test functions, 924 cases: 910 pass, 16 skipped
 make agentdojo-replay
 ```
 
