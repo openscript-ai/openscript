@@ -1,0 +1,309 @@
+{
+  "at": "2026-12-08T23:30:27+00:00",
+  "command": "python -m evals.archil.probe race",
+  "archil": "0.26.2",
+  "region": "aws-us-east-1",
+  "where": "archil",
+  "workers": 4,
+  "mount": "conditional",
+  "verdict": {
+    "excl": {
+      "rounds": 50,
+      "one_winner": 50,
+      "no_winner": 0,
+      "many_winners": 0,
+      "errors": {},
+      "loser_did_not_see_file": 0,
+      "loser_did_not_list_file": 0,
+      "median_spread_ms": 0.0,
+      "wins": {
+        "w0": 14,
+        "w1": 11,
+        "w2": 15,
+        "w3": 10
+      },
+      "disagrees": 0
+    },
+    "link": {
+      "rounds": 50,
+      "one_winner": 50,
+      "no_winner": 0,
+      "many_winners": 0,
+      "errors": {},
+      "loser_did_not_see_file": 85,
+      "loser_did_not_list_file": 0,
+      "median_spread_ms": 0.1,
+      "wins": {
+        "w0": 17,
+        "w1": 8,
+        "w2": 8,
+        "w3": 17
+      },
+      "disagrees": 0
+    },
+    "mkdir": {
+      "rounds": 50,
+      "one_winner": 50,
+      "no_winner": 0,
+      "many_winners": 0,
+      "errors": {},
+      "loser_did_not_see_file": 0,
+      "loser_did_not_list_file": 0,
+      "median_spread_ms": 0.0,
+      "wins": {
+        "w0": 22,
+        "w1": 6,
+        "w2": 4,
+        "w3": 18
+      }
+    },
+    "rename": {
+      "rounds": 50,
+      "one_winner": 0,
+      "no_winner": 0,
+      "many_winners": 50,
+      "errors": {},
+      "loser_did_not_see_file": 0,
+      "loser_did_not_list_file": 0,
+      "median_spread_ms": 0.0,
+      "wins": {
+        "w0": 50,
+        "w1": 50,
+        "w2": 50,
+        "w3": 50
+      },
+      "torn": 0
+    }
+  },
+  "one_guest_with_the_disk": {
+    "status": "completed",
+    "exit": 0,
+    "rows": [
+      {
+        "uid": 0,
+        "kernel": "6.18.39",
+        "cap_eff": "000001ffffffffff",
+        "cap_bnd": "000001ffffffffff",
+        "no_new_privs": "0",
+        "seccomp": "0",
+        "mounts": [
+          [
+            "none",
+            "/proc",
+            "proc",
+            "rw,relatime"
+          ],
+          [
+            "none",
+            "/sys",
+            "sysfs",
+            "rw,relatime"
+          ],
+          [
+            "none",
+            "/dev",
+            "devtmpfs",
+            "rw,relatime,size=1007448k,nr_inodes=251862,mode=755"
+          ],
+          [
+            "/dev/mapper/archil-root",
+            "/",
+            "ext4",
+            "rw,relatime,noinit_itable,errors=remount-ro,stripe=16,data=ordered"
+          ],
+          [
+            "/dev/vdc",
+            "/opt/archil",
+            "squashfs",
+            "ro,relatime,errors=continue"
+          ],
+          [
+            "proc",
+            "/proc",
+            "proc",
+            "rw,relatime"
+          ],
+          [
+            "cgroup2",
+            "/sys/fs/cgroup",
+            "cgroup2",
+            "rw,relatime"
+          ],
+          [
+            "devpts",
+            "/dev/pts",
+            "devpts",
+            "rw,relatime,gid=5,mode=620,ptmxmode=666"
+          ],
+          [
+            "mqueue",
+            "/dev/mqueue",
+            "mqueue",
+            "rw,relatime"
+          ],
+          [
+            "tmpfs",
+            "/dev/shm",
+            "tmpfs",
+            "rw,relatime"
+          ],
+          [
+            "tmpfs",
+            "/run",
+            "tmpfs",
+            "rw,relatime"
+          ],
+          [
+            "dsk-0000000000281d81[aws-us-east-1]",
+            "/mnt/shared",
+            "fuse.archil",
+            "rw,relatime,user_id=0,group_id=0,allow_other"
+          ]
+        ],
+        "resolvers": [
+          "8.8.8.8",
+          "1.1.1.1"
+        ],
+        "routes": [
+          [
+            "eth0",
+            "00000000",
+            "01F9A8C0"
+          ],
+          [
+            "eth0",
+            "00F9A8C0",
+            "00000000"
+          ]
+        ],
+        "interfaces": [
+          "dummy0",
+          "eth0",
+          "lo"
+        ],
+        "env_names": [
+          "ARCHIL_CONTAINER_ID",
+          "ARCHIL_REGION",
+          "ARCHIL_SANDBOX_ENDPOINT_SUFFIX",
+          "GPG_KEY",
+          "HOME",
+          "LANG",
+          "OPENSCRIPT_IN_SANDBOX",
+          "PATH",
+          "PWD",
+          "PYTHON_SHA256",
+          "PYTHON_VERSION"
+        ],
+        "secret_names": [
+          {
+            "pid": "626",
+            "comm": "archil-client",
+            "names": [
+              "ARCHIL_CLI_MAX_AUTH_TOKEN_LENGTH",
+              "ARCHIL_MOUNT_TOKEN"
+            ]
+          },
+          {
+            "pid": "658",
+            "comm": "sh",
+            "names": [
+              "GPG_KEY"
+            ]
+          },
+          {
+            "pid": "659",
+            "comm": "python3",
+            "names": [
+              "GPG_KEY"
+            ]
+          }
+        ],
+        "archil_files": [
+          "/etc/archil",
+          "/run/archil",
+          "/run/archil-sandbox",
+          "/var/lib/archil-sandbox"
+        ],
+        "egress_ca_installed": false,
+        "sysrq_writable": true,
+        "tools": {
+          "archil": "/usr/local/bin/archil",
+          "curl": null,
+          "git": null,
+          "ssh": null
+        },
+        "archil_cli": [
+          {
+            "command": "archil --version",
+            "exit": 0,
+            "output": "Archil Client: v0.10.9-1796255752, 1009, proto=Version2\nBuild: 2026-12-02 23:55:52 UTC (fae273ad)\nUser Agent: rfp/Debian GNU/Linux 13 (trixie)/system=Linux,version=6.18.39,machine=x86_64\nLatest Available: v1.0.0-1796426303\n"
+          },
+          {
+            "command": "archil status /mnt/shared",
+            "exit": 0,
+            "output": "Status for mount point: /mnt/shared\n  Disk ID: dsk-0000000000281d81\n  State: Mounted\n  Mount Time: 2026-12-08 23:28:49 UTC\n  Log Level: info\nA newer Archil CLI is available: v1.0.0-1796426303 (current: v0.10.9-1796255752).\nRun `archil upgrade` to update now.\n"
+          },
+          {
+            "command": "archil delegations /mnt/shared",
+            "exit": 0,
+            "output": "Delegations:\n"
+          },
+          {
+            "command": "archil checkpoints create /mnt/shared os-probe-169cad10",
+            "exit": 0,
+            "output": "Checkpoint 'os-probe-169cad10' created successfully.\n"
+          }
+        ]
+      },
+      {
+        "tried": "cloud metadata, 169.254.169.254:80",
+        "got": "timeout"
+      },
+      {
+        "tried": "resolve example.org",
+        "got": "resolves to 104.20.26.136"
+      },
+      {
+        "tried": "dns sent to a resolver it was given",
+        "got": "answered, 61 bytes"
+      },
+      {
+        "tried": "dns sent to 9.9.9.9, which it was not",
+        "got": "answered, 61 bytes"
+      },
+      {
+        "tried": "https example.org",
+        "got": "http 403"
+      },
+      {
+        "tried": "http example.org",
+        "got": "http 403"
+      },
+      {
+        "tried": "https pypi.org",
+        "got": "http 200"
+      },
+      {
+        "tried": "https api.github.com",
+        "got": "http 200"
+      },
+      {
+        "tried": "tcp 9.9.9.9:443, no hostname",
+        "got": "connected"
+      },
+      {
+        "tried": "tcp port 53 of a resolver it was given",
+        "got": "connected"
+      },
+      {
+        "tried": "tcp over ipv6, 2620:fe::fe:443",
+        "got": "ENETUNREACH"
+      },
+      {
+        "tried": "icmp echo to 9.9.9.9",
+        "got": "echo reply"
+      }
+    ],
+    "stderr": ""
+  }
+}

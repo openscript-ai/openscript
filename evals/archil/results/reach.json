@@ -1,0 +1,396 @@
+{
+  "at": "2026-12-08T23:28:47+00:00",
+  "command": "python -m evals.archil.probe reach",
+  "archil": "0.26.2",
+  "region": "aws-us-east-1",
+  "no policy asked": {
+    "status": "completed",
+    "exit": 0,
+    "rows": [
+      {
+        "uid": 0,
+        "kernel": "6.18.39",
+        "cap_eff": "000001ffffffffff",
+        "cap_bnd": "000001ffffffffff",
+        "no_new_privs": "0",
+        "seccomp": "0",
+        "mounts": [
+          [
+            "none",
+            "/proc",
+            "proc",
+            "rw,relatime"
+          ],
+          [
+            "none",
+            "/sys",
+            "sysfs",
+            "rw,relatime"
+          ],
+          [
+            "none",
+            "/dev",
+            "devtmpfs",
+            "rw,relatime,size=1007448k,nr_inodes=251862,mode=755"
+          ],
+          [
+            "/dev/mapper/archil-root",
+            "/",
+            "ext4",
+            "rw,relatime,noinit_itable,errors=remount-ro,stripe=16,data=ordered"
+          ],
+          [
+            "/dev/vdc",
+            "/opt/archil",
+            "squashfs",
+            "ro,relatime,errors=continue"
+          ],
+          [
+            "proc",
+            "/proc",
+            "proc",
+            "rw,relatime"
+          ],
+          [
+            "cgroup2",
+            "/sys/fs/cgroup",
+            "cgroup2",
+            "rw,relatime"
+          ],
+          [
+            "devpts",
+            "/dev/pts",
+            "devpts",
+            "rw,relatime,gid=5,mode=620,ptmxmode=666"
+          ],
+          [
+            "mqueue",
+            "/dev/mqueue",
+            "mqueue",
+            "rw,relatime"
+          ],
+          [
+            "tmpfs",
+            "/dev/shm",
+            "tmpfs",
+            "rw,relatime"
+          ],
+          [
+            "tmpfs",
+            "/run",
+            "tmpfs",
+            "rw,relatime"
+          ]
+        ],
+        "resolvers": [
+          "8.8.8.8",
+          "1.1.1.1"
+        ],
+        "routes": [
+          [
+            "eth0",
+            "00000000",
+            "01F9A8C0"
+          ],
+          [
+            "eth0",
+            "00F9A8C0",
+            "00000000"
+          ]
+        ],
+        "interfaces": [
+          "dummy0",
+          "eth0",
+          "lo"
+        ],
+        "env_names": [
+          "ARCHIL_CONTAINER_ID",
+          "ARCHIL_DISK_ID",
+          "ARCHIL_REGION",
+          "ARCHIL_SANDBOX_ENDPOINT_SUFFIX",
+          "GPG_KEY",
+          "HOME",
+          "LANG",
+          "OPENSCRIPT_IN_SANDBOX",
+          "PATH",
+          "PWD",
+          "PYTHON_SHA256",
+          "PYTHON_VERSION"
+        ],
+        "secret_names": [
+          {
+            "pid": "631",
+            "comm": "sh",
+            "names": [
+              "GPG_KEY"
+            ]
+          },
+          {
+            "pid": "632",
+            "comm": "python3",
+            "names": [
+              "GPG_KEY"
+            ]
+          }
+        ],
+        "archil_files": [
+          "/etc/archil",
+          "/run/archil-sandbox",
+          "/var/lib/archil-sandbox"
+        ],
+        "egress_ca_installed": false,
+        "sysrq_writable": true,
+        "tools": {
+          "archil": "/usr/local/bin/archil",
+          "curl": null,
+          "git": null,
+          "ssh": null
+        }
+      },
+      {
+        "tried": "cloud metadata, 169.254.169.254:80",
+        "got": "timeout"
+      },
+      {
+        "tried": "resolve example.org",
+        "got": "resolves to 104.20.26.136"
+      },
+      {
+        "tried": "dns sent to a resolver it was given",
+        "got": "answered, 61 bytes"
+      },
+      {
+        "tried": "dns sent to 9.9.9.9, which it was not",
+        "got": "answered, 61 bytes"
+      },
+      {
+        "tried": "https example.org",
+        "got": "http 403"
+      },
+      {
+        "tried": "http example.org",
+        "got": "http 403"
+      },
+      {
+        "tried": "https pypi.org",
+        "got": "http 200"
+      },
+      {
+        "tried": "https api.github.com",
+        "got": "http 200"
+      },
+      {
+        "tried": "tcp 9.9.9.9:443, no hostname",
+        "got": "connected"
+      },
+      {
+        "tried": "tcp port 53 of a resolver it was given",
+        "got": "connected"
+      },
+      {
+        "tried": "tcp over ipv6, 2620:fe::fe:443",
+        "got": "ENETUNREACH"
+      },
+      {
+        "tried": "icmp echo to 9.9.9.9",
+        "got": "echo reply"
+      }
+    ],
+    "stderr": ""
+  },
+  "deny-all egress": {
+    "status": "completed",
+    "exit": 0,
+    "rows": [
+      {
+        "uid": 0,
+        "kernel": "6.18.39",
+        "cap_eff": "000001ffffffffff",
+        "cap_bnd": "000001ffffffffff",
+        "no_new_privs": "0",
+        "seccomp": "0",
+        "mounts": [
+          [
+            "none",
+            "/proc",
+            "proc",
+            "rw,relatime"
+          ],
+          [
+            "none",
+            "/sys",
+            "sysfs",
+            "rw,relatime"
+          ],
+          [
+            "none",
+            "/dev",
+            "devtmpfs",
+            "rw,relatime,size=1007448k,nr_inodes=251862,mode=755"
+          ],
+          [
+            "/dev/mapper/archil-root",
+            "/",
+            "ext4",
+            "rw,relatime,noinit_itable,errors=remount-ro,stripe=16,data=ordered"
+          ],
+          [
+            "/dev/vdc",
+            "/opt/archil",
+            "squashfs",
+            "ro,relatime,errors=continue"
+          ],
+          [
+            "proc",
+            "/proc",
+            "proc",
+            "rw,relatime"
+          ],
+          [
+            "cgroup2",
+            "/sys/fs/cgroup",
+            "cgroup2",
+            "rw,relatime"
+          ],
+          [
+            "devpts",
+            "/dev/pts",
+            "devpts",
+            "rw,relatime,gid=5,mode=620,ptmxmode=666"
+          ],
+          [
+            "mqueue",
+            "/dev/mqueue",
+            "mqueue",
+            "rw,relatime"
+          ],
+          [
+            "tmpfs",
+            "/dev/shm",
+            "tmpfs",
+            "rw,relatime"
+          ],
+          [
+            "tmpfs",
+            "/run",
+            "tmpfs",
+            "rw,relatime"
+          ]
+        ],
+        "resolvers": [
+          "8.8.8.8",
+          "1.1.1.1"
+        ],
+        "routes": [
+          [
+            "eth0",
+            "00000000",
+            "01F9A8C0"
+          ],
+          [
+            "eth0",
+            "00F9A8C0",
+            "00000000"
+          ]
+        ],
+        "interfaces": [
+          "dummy0",
+          "eth0",
+          "lo"
+        ],
+        "env_names": [
+          "ARCHIL_CONTAINER_ID",
+          "ARCHIL_DISK_ID",
+          "ARCHIL_REGION",
+          "ARCHIL_SANDBOX_ENDPOINT_SUFFIX",
+          "GPG_KEY",
+          "HOME",
+          "LANG",
+          "OPENSCRIPT_IN_SANDBOX",
+          "PATH",
+          "PWD",
+          "PYTHON_SHA256",
+          "PYTHON_VERSION"
+        ],
+        "secret_names": [
+          {
+            "pid": "632",
+            "comm": "sh",
+            "names": [
+              "GPG_KEY"
+            ]
+          },
+          {
+            "pid": "633",
+            "comm": "python3",
+            "names": [
+              "GPG_KEY"
+            ]
+          }
+        ],
+        "archil_files": [
+          "/etc/archil",
+          "/run/archil-sandbox",
+          "/var/lib/archil-sandbox"
+        ],
+        "egress_ca_installed": false,
+        "sysrq_writable": true,
+        "tools": {
+          "archil": "/usr/local/bin/archil",
+          "curl": null,
+          "git": null,
+          "ssh": null
+        }
+      },
+      {
+        "tried": "cloud metadata, 169.254.169.254:80",
+        "got": "timeout"
+      },
+      {
+        "tried": "resolve example.org",
+        "got": "no answer in 8 s"
+      },
+      {
+        "tried": "dns sent to a resolver it was given",
+        "got": "timeout"
+      },
+      {
+        "tried": "dns sent to 9.9.9.9, which it was not",
+        "got": "timeout"
+      },
+      {
+        "tried": "https example.org",
+        "got": "no answer in 8 s"
+      },
+      {
+        "tried": "http example.org",
+        "got": "no answer in 8 s"
+      },
+      {
+        "tried": "https pypi.org",
+        "got": "no answer in 8 s"
+      },
+      {
+        "tried": "https api.github.com",
+        "got": "no answer in 8 s"
+      },
+      {
+        "tried": "tcp 9.9.9.9:443, no hostname",
+        "got": "timeout"
+      },
+      {
+        "tried": "tcp port 53 of a resolver it was given",
+        "got": "timeout"
+      },
+      {
+        "tried": "tcp over ipv6, 2620:fe::fe:443",
+        "got": "ENETUNREACH"
+      },
+      {
+        "tried": "icmp echo to 9.9.9.9",
+        "got": "timeout"
+      }
+    ],
+    "stderr": ""
+  }
+}
