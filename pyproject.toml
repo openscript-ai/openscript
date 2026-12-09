@@ -92,12 +92,21 @@ test = [
     "hypothesis>=6.151.9",
     "build>=1.2", # tests/test_pyodide_compat.py builds the wheel it inspects
 ]
+# The effect side (openscript_sdk.effect): approvals are Ed25519 signatures
+effect = [
+    "cryptography>=42",
+]
 dev = [
     "openscript-sdk[test]",
     "black>=26.1.0",
     "ruff>=0.15.6",
     "mypy>=1.19.1",
     "types-PyYAML>=6.0",
+]
+# The probes under evals/archil/. Nothing in openscript_sdk imports archil
+# and the package must install without it
+archil = [
+    "archil>=0.26.1",
 ]
 
 [tool.setuptools.packages.find]
