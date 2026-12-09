@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-08T23:09:51+00:00",
+  "command": "python -m evals.archil.probe account",
+  "archil": "0.26.2",
+  "region": "aws-us-east-1",
+  "plan": "developer",
+  "subscription_status": "active",
+  "credits": [
+    {
+      "featureId": "prepaid_credit",
+      "unit": "USD",
+      "granted": 10,
+      "remaining": 10
+    },
+    {
+      "featureId": "prepaid_credit",
+      "unit": "USD",
+      "granted": 100,
+      "remaining": 100
+    }
+  ],
+  "sandbox, nothing asked": {
+    "max_ttl_seconds": 129600,
+    "idle_ttl_seconds": 1800,
+    "on_timeout": "pause",
+    "vcpu_count": 1,
+    "mem_size_mib": 2048,
+    "policy": {}
+  },
+  "sandbox, deny-all egress": {
+    "max_ttl_seconds": 129600,
+    "idle_ttl_seconds": 1800,
+    "on_timeout": "pause",
+    "vcpu_count": 1,
+    "mem_size_mib": 2048,
+    "policy": {
+      "egress": {
+        "default": "deny"
+      }
+    }
+  },
+  "sandbox, 24 h session and no idle pause": {
+    "max_ttl_seconds": 86400,
+    "idle_ttl_seconds": 0,
+    "on_timeout": "pause",
+    "vcpu_count": 1,
+    "mem_size_mib": 2048,
+    "policy": {}
+  }
+}

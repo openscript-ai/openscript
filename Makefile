@@ -86,6 +86,19 @@ serve:  ## Run the FastAPI dev server with hot-reload on :8000
 test:  ## Run the full test suite
 	$(PYTEST) -v
 
+# A venv of its own, holding the package and the [test] extra and nothing else,
+# so the light run cannot lean on anything `make install` put in .venv.
+# Reinstalled when pyproject.toml changes.
+.venv-light/.installed: pyproject.toml
+	python3 -m venv .venv-light
+	.venv-light/bin/pip install --upgrade pip
+	.venv-light/bin/pip install -e ".[test]"
+	touch $@
+
+.PHONY: test-light
+test-light: .venv-light/.installed  ## Run the suite with no server stack, Redis client or AgentDojo (own venv)
+	OPENSCRIPT_TEST_LIGHT=1 .venv-light/bin/python -m pytest
+
 .PHONY: test-bench
 test-bench:  ## Run benchmark tests only
 	$(PYTEST) --benchmark-only -v

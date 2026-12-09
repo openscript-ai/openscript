@@ -42,6 +42,7 @@ def _held_tool(store: Any, effects: list[int]) -> SecureTool:
 # -- approvals ---------------------------------------------------------------------------
 
 
+@pytest.mark.needs_redis_client
 def test_redis_unreachable_when_a_call_is_held_is_closed():
     from openscript_sdk.events.approvals import RedisApprovalStore
 
@@ -52,6 +53,7 @@ def test_redis_unreachable_when_a_call_is_held_is_closed():
     assert effects == []
 
 
+@pytest.mark.needs_redis_client
 def test_redis_unreachable_when_an_approval_is_redeemed_is_closed():
     from openscript_sdk.events.approvals import RedisApprovalStore
 
