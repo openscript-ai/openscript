@@ -22,3 +22,4 @@ python-multipart>=0.0.9
 python-dotenv>=1.0.0
 pyyaml>=6.0
 types-PyYAML>=6.0 # mypy stubs for pyyaml
+cryptography>=42 # the [effect] extra: without it mypy cannot see openscript_sdk.effect's imports, and its tests skip
