@@ -6,14 +6,18 @@ space here and over HTTP at the end, with an upstream that only counts.
 
 from __future__ import annotations
 
+import base64
+import http.client
 import json
 import os
+import socket
 import subprocess
 import sys
 import threading
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -376,6 +380,55 @@ def test_a_caller_the_transport_did_not_name_is_refused_on_every_agent_route(onl
     assert client.call("GET", "/v1/ask/x")[0] == 401
     assert client.call("GET", "/v1/pending")[0] == 401
     assert client.call("GET", "/v1/head")[1] == {"head": online.gateway.ledger.head}
+
+
+def _chunked(online: World, payload: bytes, piece: int = 7) -> tuple[int, dict[str, Any]]:
+    """POST /v1/ask as Archil's forwarding sends it: chunked, with no Content-Length."""
+    port = urlsplit(os.environ["OPENSCRIPT_EFFECT_URL"]).port
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    pieces = [payload[i : i + piece] for i in range(0, len(payload), piece)]
+    connection.request(
+        "POST",
+        "/v1/ask",
+        body=iter(pieces),
+        headers={"Content-Type": "application/json", "x-openscript-agent": "secret-a1"},
+        encode_chunked=True,
+    )
+    response = connection.getresponse()
+    return response.status, json.loads(response.read() or b"{}")
+
+
+def test_a_body_sent_chunked_is_read_as_one_with_content_length(online: World) -> None:
+    payload = {"tool": "send_report", "args": ARGS, "body": base64.b64encode(BODY).decode()}
+
+    status, answer = _chunked(online, json.dumps(payload).encode())
+
+    assert status == 200, answer
+    [waiting] = online.gateway.pending()
+    assert (waiting.id, waiting.body) == (answer["ask"], BODY)
+
+
+def test_a_chunked_body_over_the_limit_is_refused_and_asks_nothing(online: World) -> None:
+    status, answer = _chunked(online, b"x" * (1024 * 1024 + 1), piece=65536)
+
+    assert status == 400, answer
+    assert online.gateway.pending() == []
+
+
+@pytest.mark.parametrize("size", [b"-1", b"0x10", b"1_0", b"zz"])
+def test_a_chunk_size_that_is_not_hex_is_refused_before_anything_is_read(
+    online: World, size: bytes
+) -> None:
+    port = urlsplit(os.environ["OPENSCRIPT_EFFECT_URL"]).port
+    with socket.create_connection(("127.0.0.1", port), timeout=10) as connection:
+        connection.sendall(
+            b"POST /v1/ask HTTP/1.1\r\nHost: x\r\nx-openscript-agent: secret-a1\r\n"
+            b"Transfer-Encoding: chunked\r\n\r\n" + size + b"\r\n" + b"y" * 4096
+        )
+        status = connection.recv(64).split(b" ")[1]
+
+    assert status == b"400"
+    assert online.gateway.pending() == []
 
 
 def test_an_approval_posted_by_anyone_counts_only_if_it_is_signed_e4(online: World) -> None:

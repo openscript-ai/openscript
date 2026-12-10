@@ -20,6 +20,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -30,6 +31,8 @@ AGENT_HEADER = "x-openscript-agent"
 ADMIN_HEADER = "x-openscript-admin"
 SANDBOX_HEADER = "archil-sandbox-id"
 MAX_BODY = 1024 * 1024
+#: A chunk size is hex digits and nothing else: not "-1", "0x10" or "1_0".
+CHUNK_SIZE = re.compile(rb"[0-9A-Fa-f]{1,8}")
 
 
 def secret_hash(secret: str) -> str:
@@ -58,11 +61,38 @@ def serve(
             self.end_headers()
             self.wfile.write(body)
 
+        def _body(self) -> bytes:
+            """The request's bytes, framed by Content-Length or sent chunked.
+
+            Archil's egress forwarding re-sends an agent's body chunked, with
+            no Content-Length (measured 2026-12-09). Either way, no more than
+            MAX_BODY is read.
+            """
+            if "chunked" not in self.headers.get("Transfer-Encoding", "").lower():
+                length = int(self.headers.get("Content-Length") or 0)
+                if not 0 < length <= MAX_BODY:
+                    raise ValueError("no body, or one too large")
+                return self.rfile.read(length)
+            body = b""
+            while True:
+                line = self.rfile.readline(64).split(b";")[0].strip()
+                if not CHUNK_SIZE.fullmatch(line):
+                    raise ValueError("a chunk size that is not hex digits")
+                size = int(line, 16)
+                if size == 0:
+                    while self.rfile.readline(1024).strip():
+                        pass  # trailers, which carry nothing this server reads
+                    break
+                if len(body) + size > MAX_BODY:
+                    raise ValueError("a body too large")
+                body += self.rfile.read(size)
+                self.rfile.readline(8)
+            if not body:
+                raise ValueError("no body")
+            return body
+
         def _json(self) -> dict[str, Any]:
-            length = int(self.headers.get("Content-Length") or 0)
-            if not 0 < length <= MAX_BODY:
-                raise ValueError("no body, or one too large")
-            data = json.loads(self.rfile.read(length))
+            data = json.loads(self._body())
             if not isinstance(data, dict):
                 raise ValueError("the body is not an object")
             return data
